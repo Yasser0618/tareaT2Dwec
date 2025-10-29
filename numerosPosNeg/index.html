@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numeros Pos y Neg</title>
+</head>
+<body>
+    <h1>Recuento de positivos y negativos</h1>
+    <script>
+        //Iniciamos los contadores con valor 0
+        let positivos = 0;
+        let negativos = 0;
+
+        let num = parseInt (("Introduce un numero (0 para terminar):"));
+        //Validador de que se introduzca un numero
+        while (isNaN(num)){
+            num = prompt ("No es un numero. Introduce un numero (0 para terminar):");
+        }
+        //Recuento de numeros entre positivos y negativos
+        while (num != 0){
+            if (num < 0){
+                negativos ++;
+            } else {
+                positivos ++;
+            }
+            num = prompt ("Introduce otro numero (0 para terminar):");
+        }
+
+        document.write("<h3>Numeros positivos introducidos: " + positivos + "</h3>");
+        document.write("<h3>Numeros negativos introducidos: " + negativos + "</h3>");
+
+    </script>
+</body>
+</html>

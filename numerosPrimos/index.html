@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Numeros Primos</h1>
+    <script>
+      //n es el numero de primos que pide el usuario
+      let n = parseInt(prompt("Introduce un numero:"));
+      while (isNaN(n) || n <= 0) {
+        n = prompt("Numero no valido. Introduce un numero:");
+      }
+
+      document.write("<p>Numeros primos solicitados: " + n + "</p>")
+
+      //Funcion que nos comprueba si el numero es primo o no
+      function esPrimo(x) {
+        let flag = true;
+        for (let i = 2; i <= Math.sqrt(x); i++) {
+          if (x % i === 0) {
+            flag = false;
+          }
+        }
+        return flag;
+      }
+
+      let cont = 0;
+      let x = 2;
+
+      /*Recorremos todos los numeros y comprobamos con la funcion si es primo
+      hasta que el contador iguale el numero solicitado por el usuario*/
+      while (cont < n) {
+        if (esPrimo(x)) { //Si el numero es primo lo imprimimos
+          document.write(x + " ");
+          cont++;
+        }
+        x++;
+      }
+    </script>
+  </body>
+</html>
